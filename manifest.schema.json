@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ETS2 Ultimate Manifest",
+  "description": "Release metadata for ETS2 Ultimate mods. Pending entries intentionally contain no release or download data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifestVersion",
+    "product",
+    "generatedAt",
+    "mods"
+  ],
+  "properties": {
+    "manifestVersion": {
+      "const": 1
+    },
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "const": "ets2-ultimate"
+        },
+        "name": {
+          "const": "ETS2 Ultimate"
+        }
+      }
+    },
+    "generatedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "mods": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/mod"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "truck-protection"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "infinite-fuel"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "ultimate-physics"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "download": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fileName",
+        "url",
+        "sha256",
+        "sizeBytes"
+      ],
+      "properties": {
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\.(scs|zip)$"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[A-Fa-f0-9]{64}$"
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "releasedAt",
+        "supportedGameVersions",
+        "package"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$"
+        },
+        "releasedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "supportedGameVersions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "package": {
+          "$ref": "#/$defs/download"
+        },
+        "changelogUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri",
+          "pattern": "^https://"
+        }
+      }
+    },
+    "mod": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "status",
+        "latestRelease",
+        "previousReleases",
+        "fallbackDownload"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "enum": [
+            "truck-protection",
+            "infinite-fuel",
+            "ultimate-physics"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "enum": [
+            "Truck Protection",
+            "Infinite Fuel",
+            "Ultimate Physics"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "published"
+          ]
+        },
+        "latestRelease": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/release"
+            }
+          ]
+        },
+        "previousReleases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/release"
+          }
+        },
+        "fallbackDownload": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/download"
+            }
+          ]
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "id": {
+              "const": "truck-protection"
+            },
+            "name": {
+              "const": "Truck Protection"
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "infinite-fuel"
+            },
+            "name": {
+              "const": "Infinite Fuel"
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "ultimate-physics"
+            },
+            "name": {
+              "const": "Ultimate Physics"
+            }
+          }
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pending"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "latestRelease": {
+                "type": "null"
+              },
+              "previousReleases": {
+                "maxItems": 0
+              },
+              "fallbackDownload": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "published"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "latestRelease": {
+                "$ref": "#/$defs/release"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mods": {
+            "contains": {
+              "properties": {
+                "status": {
+                  "const": "published"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            }
+          }
+        },
+        "required": [
+          "mods"
+        ]
+      },
+      "then": {
+        "properties": {
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  ]
+}

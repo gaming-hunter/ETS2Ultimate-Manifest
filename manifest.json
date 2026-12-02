@@ -1,0 +1,34 @@
+{
+  "manifestVersion": 1,
+  "product": {
+    "id": "ets2-ultimate",
+    "name": "ETS2 Ultimate"
+  },
+  "generatedAt": null,
+  "mods": [
+    {
+      "id": "truck-protection",
+      "name": "Truck Protection",
+      "status": "pending",
+      "latestRelease": null,
+      "fallbackDownload": null,
+      "previousReleases": []
+    },
+    {
+      "id": "infinite-fuel",
+      "name": "Infinite Fuel",
+      "status": "pending",
+      "latestRelease": null,
+      "fallbackDownload": null,
+      "previousReleases": []
+    },
+    {
+      "id": "ultimate-physics",
+      "name": "Ultimate Physics",
+      "status": "pending",
+      "latestRelease": null,
+      "fallbackDownload": null,
+      "previousReleases": []
+    }
+  ]
+}
